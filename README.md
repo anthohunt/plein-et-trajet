@@ -4,6 +4,8 @@
 
 **Official fuel prices nearby, and the fuel cost of each trip, from your car and your driving.**
 
+[![CI](https://github.com/anthohunt/plein-et-trajet/actions/workflows/ci.yml/badge.svg)](https://github.com/anthohunt/plein-et-trajet/actions/workflows/ci.yml) · [Live app](https://plein-et-trajet.vercel.app) · [Android APK](https://projets.ingevision.cloud/plein-et-trajet/plein-et-trajet.apk)
+
 ![On the live app: stations around Albi, the car found from its registration code, a trip recorded on a replayed GPS track to Toulouse, then the cost on arrival](docs/demo.webp)
 
 <details><summary>French version</summary>
@@ -36,13 +38,13 @@
 ## Deployment
 
 - **Web.** [plein-et-trajet.vercel.app](https://plein-et-trajet.vercel.app); French prices refreshed every 10 minutes, ten other countries several times a day.
-- **Android.** [APK 1.2.1](https://projets.ingevision.cloud/plein-et-trajet/plein-et-trajet.apk) (24 October 2026), outside the Play Store. Recording tested by the author on Android 16 and 14 emulators: app killed, battery restrictions, sleep mode, GPS lost, reboot. The app sends a technical log to the database when it opens and at each trip end.
+- **Android.** [APK 1.2.1](https://projets.ingevision.cloud/plein-et-trajet/plein-et-trajet.apk) (24 October 2026), outside the Play Store. Recording tested by the author on Android 16 and 14 emulators: app killed, battery restrictions, sleep mode, GPS lost, reboot. The app sends a technical log to the database when it opens and at each trip end: service starts and stops, gaps between GPS fixes, app version; no positions. It is tied to the anonymous session, not to a person.
 - **Car lookup.** Down for codes not looked up before: the EEA register refuses the server's requests (seen on 17 November 2026).
 - **Stack.** React 18, TypeScript, Vite, MapLibre GL; Capacitor with a Java service; Supabase (PostgreSQL, Deno functions, pg_cron); Vercel.
 
 <details><summary>Run it yourself</summary>
 
-Requirements: Node.js 20 or later and a [Supabase](https://supabase.com) project (the free tier is enough).
+Requirements: Node.js 20.19 or later (`.nvmrc`) and a [Supabase](https://supabase.com) project (the free tier is enough).
 
 1. `npm ci`, then `cp .env.example .env.local` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 2. Database: replace `VOTRE-REF-PROJET` with your project reference in `supabase/migrations/*.sql`, then apply the migrations in order (`supabase db push`).
@@ -50,9 +52,14 @@ Requirements: Node.js 20 or later and a [Supabase](https://supabase.com) project
 4. `npm run dev`, or `npm run build` for `dist/` on any static host (`vercel.json` sets the security headers).
 5. Optional: `api/` on Vercel for the Spanish and Romanian relays (`RELAIS_BASE_URL`); `scripts/build-apk.sh` for Android (JDK 21, Android SDK, your own keystore; change the `org.example.pleinettrajet` identifier first).
 
-`npm test` runs the 283 unit tests (Vitest); some call IGN's public geocoder. Data sources and their terms: [`docs/SOURCES-DONNEES.md`](docs/SOURCES-DONNEES.md) (in French). The interface is in French.
+`npm test` runs the 285 unit tests (Vitest), offline; the [CI workflow](.github/workflows/ci.yml) runs them and the build on every push. Data sources and their terms: [`docs/SOURCES-DONNEES.md`](docs/SOURCES-DONNEES.md) (in French). The interface is in French.
 
 </details>
+
+## Reading the code
+
+Identifiers and comments are in French. Words that come up often: *trajet* trip, *relevé* GPS fix, *roulé* computed while driving, *plein* fill-up, *carburant* fuel, *péage* toll, *carte grise* registration certificate, *moteur* external provider (geocoder, router). Pure logic lives in `src/lib/` and `supabase/functions/_shared/` and is what the tests cover; `android/` holds the Java foreground service that keeps recording with the screen off.
+
 
 Code under Apache 2.0 (`LICENSE`, `NOTICE`); text and documentation under CC BY 4.0 (`LICENSE-docs`).
 

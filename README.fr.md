@@ -4,6 +4,8 @@
 
 **Les prix officiels des carburants autour de vous, et le coût en carburant de chaque trajet, selon votre voiture et votre conduite.**
 
+[![CI](https://github.com/anthohunt/plein-et-trajet/actions/workflows/ci.yml/badge.svg)](https://github.com/anthohunt/plein-et-trajet/actions/workflows/ci.yml) · [Appli en ligne](https://plein-et-trajet.vercel.app) · [APK Android](https://projets.ingevision.cloud/plein-et-trajet/plein-et-trajet.apk)
+
 ![Sur l'appli en ligne : les stations autour d'Albi, la voiture trouvée par son code de carte grise, un trajet enregistré sur un tracé GPS rejoué jusqu'à Toulouse, puis le coût à l'arrivée (version anglaise)](docs/demo.webp)
 
 <details><summary>Version française</summary>
@@ -36,13 +38,13 @@
 ## Déploiement
 
 - **Web.** [plein-et-trajet.vercel.app](https://plein-et-trajet.vercel.app) ; prix français relevés toutes les 10 minutes, dix autres pays plusieurs fois par jour.
-- **Android.** [APK 1.2.1](https://projets.ingevision.cloud/plein-et-trajet/plein-et-trajet.apk) (24 octobre 2026), hors Play Store. Enregistrement testé par l'auteur sur émulateurs Android 16 et 14 : appli tuée, restrictions de batterie, mise en veille, GPS perdu, redémarrage. L'appli envoie un journal technique à la base à son ouverture et à chaque fin de trajet.
+- **Android.** [APK 1.2.1](https://projets.ingevision.cloud/plein-et-trajet/plein-et-trajet.apk) (24 octobre 2026), hors Play Store. Enregistrement testé par l'auteur sur émulateurs Android 16 et 14 : appli tuée, restrictions de batterie, mise en veille, GPS perdu, redémarrage. L'appli envoie un journal technique à la base à son ouverture et à chaque fin de trajet : démarrages et arrêts du service, trous entre deux relevés GPS, version ; aucune position. Il est lié à la session anonyme, pas à une personne.
 - **Recherche de voiture.** En panne pour les codes jamais cherchés : le registre EEA refuse les requêtes du serveur (constaté le 17 novembre 2026).
 - **Technique.** React 18, TypeScript, Vite, MapLibre GL ; Capacitor avec un service Java ; Supabase (PostgreSQL, fonctions Deno, pg_cron) ; Vercel.
 
 <details><summary>L'installer chez soi</summary>
 
-Prérequis : Node.js 20 ou plus et un projet [Supabase](https://supabase.com) (l'offre gratuite suffit).
+Prérequis : Node.js 20.19 ou plus (`.nvmrc`) et un projet [Supabase](https://supabase.com) (l'offre gratuite suffit).
 
 1. `npm ci`, puis `cp .env.example .env.local` et renseigner `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`.
 2. Base : remplacer `VOTRE-REF-PROJET` par la référence de votre projet dans `supabase/migrations/*.sql`, puis appliquer les migrations dans l'ordre (`supabase db push`).
@@ -50,7 +52,7 @@ Prérequis : Node.js 20 ou plus et un projet [Supabase](https://supabase.com) (l
 4. `npm run dev`, ou `npm run build` pour `dist/` chez n'importe quel hébergeur statique (`vercel.json` pose les en-têtes de sécurité).
 5. En option : `api/` sur Vercel pour les relais espagnol et roumain (`RELAIS_BASE_URL`) ; `scripts/build-apk.sh` pour Android (JDK 21, SDK Android, votre propre magasin de clés ; changer d'abord l'identifiant `org.example.pleinettrajet`).
 
-`npm test` lance les 283 tests unitaires (Vitest) ; certains appellent le géocodeur public de l'IGN. Sources de données et conditions : [`docs/SOURCES-DONNEES.md`](docs/SOURCES-DONNEES.md).
+`npm test` lance les 285 tests unitaires (Vitest), hors ligne ; le [workflow de CI](.github/workflows/ci.yml) les joue avec le build à chaque envoi. Sources de données et conditions : [`docs/SOURCES-DONNEES.md`](docs/SOURCES-DONNEES.md).
 
 </details>
 
