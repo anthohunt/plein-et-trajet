@@ -16,7 +16,7 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Signature de l'APK (jalon 6) : le magasin de clés vient des secrets GitHub, jamais du dépôt.
+    // Signature de l'APK : le magasin de clés vient de variables d'environnement (voir .env.example), jamais du dépôt.
     signingConfigs {
         release {
             if (System.getenv("ANDROID_KEYSTORE_FILE")) {

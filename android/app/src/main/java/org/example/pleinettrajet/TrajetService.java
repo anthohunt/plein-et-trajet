@@ -33,7 +33,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import org.json.JSONObject;
 
-// Service de premier plan du trajet en cours (jalon 6, round 2 ; plan : stack-decisions.md § 2, « TrajetEnRoute »).
+// Service de premier plan du trajet en cours, piloté depuis la page par le plugin TrajetEnRoute.
 // Il lit le GPS lui-même (1 relevé par seconde), écrit CHAQUE relevé dans un journal de l'appli (files/trajet-en-cours.txt), daté
 // par l'heure du relevé, et tient la notification. La page lit ce journal à sa réouverture : si Android tue l'appli en route, le
 // service est relancé par le système (START_STICKY) et continue d'écrire sans la page ; rien ne dépend de la WebView.

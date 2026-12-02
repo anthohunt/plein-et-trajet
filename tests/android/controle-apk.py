@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Jalon 6 — contrôles de l'APK de release, joués par le job `apk` (GitHub Actions).
+"""Contrôles de l'APK de release, à lancer à la main après `scripts/build-apk.sh` (aucune CI ne le fait).
 
 1. Signature : `apksigner verify --print-certs` ; l'empreinte SHA-256 du certificat doit être celle du magasin de clés
-   (calculée sur le VPS depuis le .p12, notée dans docs/pipeline/m6-journal.md, passée ici par EMPREINTE_SHA256).
+   (calculée depuis le .p12 avec `keytool -list -v`, passée ici par EMPREINTE_SHA256).
 2. Manifeste fusionné (`aapt2 dump xmltree`) : FOREGROUND_SERVICE, FOREGROUND_SERVICE_LOCATION, ACCESS_FINE_LOCATION,
    POST_NOTIFICATIONS, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS (round 2), le service .TrajetService avec foregroundServiceType
    « location » (0x8), et PAS d'ACCESS_BACKGROUND_LOCATION.

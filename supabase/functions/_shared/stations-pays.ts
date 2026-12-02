@@ -1,5 +1,5 @@
-// Flux officiels de prix par station hors de France (jalon 3, T3.5) → stations normalisées. Logique pure, testée par Vitest.
-// Sources (toutes sans clé) : voir docs/pipeline/m3-journal.md et le rapport api-carburants.rendu.md.
+// Flux officiels de prix par station hors de France → stations normalisées. Logique pure, testée par Vitest.
+// Sources (toutes sans clé) et conditions : docs/SOURCES-DONNEES.md.
 //  IT Osservaprezzi carburanti (MIMIT) · PT DGEG · SI goriva.si (ministère de l'Économie) · HR mzoe-gor.hr (ministère de l'Économie)
 //  AT E-Control Spritpreisrechner (10 moins chères par requête) · DK API OK (loi BEK 1351/2025) · IS gasvaktin (collecte des sites d'enseignes)
 import type { Station } from "./stations-es.ts";
@@ -210,7 +210,7 @@ export function normaliserAllemagne(reponses: any[][]): Station[] {
 
 // ------------------------------------------------------------------ Royaume-Uni : flux JSON ouverts des distributeurs (dispositif de la CMA,
 // format commun « fuel_prices_data.json », sans clé), prix en pence/L. Le service officiel Fuel Finder (GOV.UK) n'ouvre son API qu'aux
-// comptes GOV.UK One Login (OAuth) : écart déclaré dans docs/pipeline/m4-journal.md.
+// comptes GOV.UK One Login (OAuth), d'où les flux des distributeurs.
 export const SOURCES_ROYAUME_UNI: [string, string][] = [
   ["Asda", "https://storelocator.asda.com/fuel_prices_data.json"],
   ["Esso", "https://fuelprices.esso.co.uk/latestdata.json"],

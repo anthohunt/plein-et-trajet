@@ -1,4 +1,4 @@
-// Jalon 5 — « Contrôles chiffrés » de tests/e2e/use-cases/m5-use-case.md : coût, part, courbe de conso, pause, arrêt automatique
+// Contrôles chiffrés du trajet enregistré : coût, part, courbe de conso, pause, arrêt automatique
 // à 10 min, trou GPS comblé, totaux et groupes de l'historique. Tracés : le GPX réel route-a-b.gpx et ses deux dérivés
 // (tests/fixtures/gpx/derive-gpx.mjs).
 import gpxRouteAB from "../fixtures/gpx/route-a-b.gpx?raw";
