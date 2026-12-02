@@ -1,5 +1,5 @@
 // Trajet enregistré en roulant (jalon 4) — logique pure, partagée par l'écran En route (calcul en direct), la fonction
-// trajet-roule (calcul final sur le tracé recalé sur la carte) et Vitest (tests/unit/m4-roule.test.ts). Aucune dépendance Deno.
+// trajet-roule (calcul final sur le tracé recalé sur la carte) et Vitest (tests/unit/calcul-en-roulant.test.ts). Aucune dépendance Deno.
 //
 // Calcul sur la vitesse réelle, seconde par seconde : à chaque pas entre deux positions GPS, la vitesse mesurée choisit la phase
 // WLTP de la voiture (même courbe que le calcul d'itinéraire : basse < 40 km/h, moyenne 40-65, haute 65-100, très haute > 100) qui

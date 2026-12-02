@@ -1,5 +1,5 @@
 // Consommation par phase WLTP d'une version de la base EEA (jalon 5, T5.1) — logique pure, partagée par la fonction voiture-eea
-// et Vitest (tests/unit/m5-conso-eea.test.ts). Aucune dépendance Deno.
+// et Vitest (tests/unit/consommation-officielle.test.ts). Aucune dépendance Deno.
 //
 // La base EEA ne donne qu'une valeur combinée ; le modèle de trajet (roule.ts) attend quatre consommations par phase (ConsoWltp).
 // 1. Consommation officielle combinée : Fc (L/100 km, années 2021+) ; sinon Ewltp ÷ 23,3 (essence) ou ÷ 26,4 (gazole) ;
@@ -10,7 +10,7 @@
 // Les constantes de forme (énergie cinétique par kg et par km de chaque phase, ralenti, vitesse efficace) sont AJUSTÉES par
 // moindres carrés sur les versions thermiques de la base ADEME Car Labelling (phases mesurées : 259 essence, 98 gazole,
 // table `vehicules`, 21/10/2026). Écart obtenu : médiane < 0,2 L/100 km par phase ; la phase basse reste la plus dispersée
-// (stop & start, boîte), cf. tests/unit/m5-conso-eea.test.ts.
+// (stop & start, boîte), cf. tests/unit/consommation-officielle.test.ts.
 import type { Carburant, ConsoWltp } from "./modele.ts";
 
 /** Phases WLTC classe 3b : distance (km) et vitesse moyenne (km/h). */
