@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Trajet REJOUÉ (pas roulé) — fabriqué le 2026-10-21T01:38:42.792Z par tests/fixtures/gpx/creer-gpx.mjs.
-  Géométrie : vrai itinéraire routier la ville de départ (centre) → Toulouse (centre), moteur Valhalla, instance publique FOSSGIS
+  Géométrie : vrai itinéraire routier Albi (centre) → Toulouse (centre), moteur Valhalla, instance publique FOSSGIS
   (https://valhalla1.openstreetmap.de/route, 77.1 km, 65 min estimées), vitesse et classe de chaque arête
   par /trace_attributes (edge_walk). Densifié à 1 point par seconde ; vitesse = vitesse estimée de l'arête × 0,92, accélération ≤ 1.6 m/s²,
-  freinage ≤ 2.5 m/s² ; arrêts : 40 s à 1.2 km (feu rouge, la ville de départ) ; 180 s à 2.5 km (station-service, route primary).
+  freinage ≤ 2.5 m/s² ; arrêts : 40 s à 1.2 km (feu rouge, Albi) ; 180 s à 2.5 km (station-service, route primary).
   4350 points, durée 72 min 29 s, longueur 77.0 km. Seule simulation du jalon 4 :
   la géolocalisation du navigateur est rejouée point par point (context.setGeolocation, 1 par seconde) ; tout le reste passe par les vrais services.
 -->
 <gpx version="1.1" creator="plein-et-trajet creer-gpx.mjs" xmlns="http://www.topografix.com/GPX/1/1">
-<trk><name>la ville de départ → Toulouse (rejoué)</name><trkseg>
+<trk><name>Albi → Toulouse (rejoué)</name><trkseg>
 <trkpt lat="43.928330" lon="2.145916"><time>2026-10-21T07:00:00Z</time><extensions><speed>0.00</speed></extensions></trkpt>
 <trkpt lat="43.928330" lon="2.145896"><time>2026-10-21T07:00:01Z</time><extensions><speed>1.60</speed></extensions></trkpt>
 <trkpt lat="43.928329" lon="2.145871"><time>2026-10-21T07:00:02Z</time><extensions><speed>2.04</speed></extensions></trkpt>

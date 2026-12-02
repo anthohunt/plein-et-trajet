@@ -7,7 +7,7 @@
   CHEMIN_PASSAGE_M=3000.7 CORDE_M=3000.7
 -->
 <gpx version="1.1" creator="plein-et-trajet derive-gpx.mjs" xmlns="http://www.topografix.com/GPX/1/1">
-<trk><name>la ville de départ → Toulouse, tunnel de 90 s (dérivé)</name><trkseg>
+<trk><name>Albi → Toulouse, tunnel de 90 s (dérivé)</name><trkseg>
 <trkpt lat="43.875570" lon="1.904016"><time>2026-10-21T07:25:21Z</time><extensions><speed>29.13</speed></extensions></trkpt>
 <trkpt lat="43.875386" lon="1.903757"><time>2026-10-21T07:25:22Z</time><extensions><speed>29.13</speed></extensions></trkpt>
 <trkpt lat="43.875202" lon="1.903498"><time>2026-10-21T07:25:23Z</time><extensions><speed>29.13</speed></extensions></trkpt>

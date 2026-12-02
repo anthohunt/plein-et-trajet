@@ -4,7 +4,7 @@
   puis 660 points (11 min, 1 par seconde) sur place à ±2 m. Début de l'immobilité attendu : 2026-10-21T07:12:54Z (point 774).
 -->
 <gpx version="1.1" creator="plein-et-trajet derive-gpx.mjs" xmlns="http://www.topografix.com/GPX/1/1">
-<trk><name>la ville de départ → Toulouse, garé 11 min (dérivé)</name><trkseg>
+<trk><name>Albi → Toulouse, garé 11 min (dérivé)</name><trkseg>
 <trkpt lat="43.928330" lon="2.145916"><time>2026-10-21T07:00:00Z</time><extensions><speed>0.00</speed></extensions></trkpt>
 <trkpt lat="43.928330" lon="2.145896"><time>2026-10-21T07:00:01Z</time><extensions><speed>1.60</speed></extensions></trkpt>
 <trkpt lat="43.928329" lon="2.145871"><time>2026-10-21T07:00:02Z</time><extensions><speed>2.04</speed></extensions></trkpt>
