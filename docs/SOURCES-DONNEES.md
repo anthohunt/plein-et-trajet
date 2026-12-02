@@ -1,6 +1,6 @@
-# Data sources
+# Sources des données
 
-> This document is in French.
+> Data sources and their terms of use (in French).
 
 L'application n'invente aucune donnée : chaque chiffre vient d'une source ouverte, affichée avec sa provenance.
 

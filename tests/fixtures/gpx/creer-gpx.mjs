@@ -1,7 +1,7 @@
-// Fabrique tests/fixtures/gpx/route-a-b.gpx à partir d'un VRAI itinéraire routier la ville de départ → Toulouse (Valhalla, instance publique
+// Fabrique tests/fixtures/gpx/route-a-b.gpx à partir d'un VRAI itinéraire routier Albi → Toulouse (Valhalla, instance publique
 // FOSSGIS valhalla1.openstreetmap.de : /route puis /trace_attributes en edge_walk pour la classe de voie et la vitesse de chaque arête),
 // densifié à 1 point par seconde. Les vitesses suivent la vitesse estimée de chaque arête (OSM / Valhalla), avec accélérations et
-// freinages bornés, un arrêt de 40 s à un feu dans la ville de départ et un arrêt de 120 s (pause carburant) sur la route.
+// freinages bornés, un arrêt de 40 s à un feu dans Albi et un arrêt de 120 s (pause carburant) sur la route.
 // Ce n'est PAS un trajet roulé : c'est la seule simulation du jalon 4 (géolocalisation rejouée dans le navigateur), déclarée comme telle.
 // usage : node tests/fixtures/gpx/creer-gpx.mjs [barcelone]
 // (jalon 5, V-4.1 départ hors de France) « barcelone » : même fabrication sur un vrai itinéraire routier dans Barcelone
@@ -11,7 +11,7 @@ import { writeFileSync } from "node:fs";
 const BASE = "https://valhalla1.openstreetmap.de";
 const UA = { "User-Agent": "plein-et-trajet/1.0 (+https://github.com/anthohunt/plein-et-trajet)", "Content-Type": "application/json" };
 const PRESETS = {
-  "route-a-b": { depart: { lat: 43.92836, lon: 2.14587 }, arrivee: { lat: 43.60445, lon: 1.44406 }, libelle: "la ville de départ (centre) → Toulouse (centre)", nom: "la ville de départ → Toulouse (rejoué)" },
+  "route-a-b": { depart: { lat: 43.92836, lon: 2.14587 }, arrivee: { lat: 43.60445, lon: 1.44406 }, libelle: "Albi (centre) → Toulouse (centre)", nom: "Albi → Toulouse (rejoué)" },
   barcelone: { depart: { lat: 41.38706, lon: 2.17008 }, arrivee: { lat: 41.40363, lon: 2.17436 }, libelle: "Barcelone (plaça de Catalunya) → Barcelone (Sagrada Família)", nom: "Barcelone (rejoué)" },
 };
 const PRESET = process.argv[2] ?? "route-a-b";
@@ -51,7 +51,7 @@ const position = (x) => { let k = 0; while (k < s.length - 2 && s[k + 1] < x) k+
 
 // arrêts : un feu à 1,2 km du départ (40 s), un arrêt de 180 s (station-service) au premier point hors voie rapide après 2,5 km
 const kStation = s.findIndex((x, k) => x > 2500 && classe[k] !== "motorway" && classe[k] !== "trunk");
-const ARRETS = PRESET === "barcelone" ? [{ x: Math.round(total / 2), s: 30, nom: "feu rouge, Barcelone" }] : [{ x: 1200, s: 40, nom: "feu rouge, la ville de départ" }, { x: Math.round(s[kStation]), s: 180, nom: `station-service, route ${classe[kStation]}` }];
+const ARRETS = PRESET === "barcelone" ? [{ x: Math.round(total / 2), s: 30, nom: "feu rouge, Barcelone" }] : [{ x: 1200, s: 40, nom: "feu rouge, Albi" }, { x: Math.round(s[kStation]), s: 180, nom: `station-service, route ${classe[kStation]}` }];
 const ACC = 1.6, FREIN = 2.5; // m/s²
 const sortie = [];
 let x = 0, v = 0, t = 0;

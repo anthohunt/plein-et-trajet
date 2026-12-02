@@ -20,7 +20,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-// Observatoire de l'enregistrement en fond (plan de tests de robustesse, niveau 0 ; docs/pipeline/plan-tests-robustesse-android.md).
+// Observatoire de l'enregistrement en fond, pour comprendre après coup pourquoi un trajet s'est arrêté.
 // Journal technique à part du journal des relevés : files/diagnostic.txt, une ligne par événement « instant;TYPE;détails ».
 // Il dit CE QUI S'EST PASSÉ quand l'enregistrement s'arrête : vie du service (création, relance par le système, refus du premier
 // plan avec l'exception exacte, destruction), trous entre deux relevés, GPS coupé, pression mémoire, et à chaque ouverture de

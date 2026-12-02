@@ -1,5 +1,5 @@
 // Base véhicules EEA « CO2 cars » (Discodata) — logique pure (jalon 5, T5.1), partagée par la fonction voiture-eea et Vitest
-// (tests/unit/m5-eea.test.ts). Aucune dépendance Deno.
+// (tests/unit/registre-eea.test.ts). Aucune dépendance Deno.
 //
 // Sécurité : Discodata reçoit une requête SQL dans l'URL. Rien de saisi n'y entre tel quel : chaque valeur passe par un filtre
 // qui n'accepte qu'une liste fermée de caractères (code : A-Z 0-9 et « - » ; mots : A-Z 0-9 et « - » ; année et kW : entiers),

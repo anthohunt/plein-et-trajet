@@ -278,7 +278,7 @@ h2.route:focus-visible { outline: none; text-decoration: underline 3px; text-und
 .split { font-size: 14px; color: var(--muted); font-family: var(--f-digits); }
 .split b { color: var(--ink); }
 
-/* ===== V1 recentrée (jalon 5) — repris de la maquette V1 validée (docs/pipeline/design/mockup.html) ===== */
+/* ===== Écrans de la version 1 (stations, voiture, trajet enregistré, historique) ===== */
 .tabs.tabs3 { grid-template-columns: 1fr 1fr 1fr; }
 .auteur { flex: none; display: block; text-align: center; font-size: 11px; line-height: 1; padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px)); color: var(--muted); background: var(--surface); }
 .carcard { margin: 4px 16px 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; }

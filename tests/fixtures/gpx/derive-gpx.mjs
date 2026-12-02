@@ -43,7 +43,7 @@ const immobiles = Array.from({ length: 660 }, (_, i) => ({ lat: ici.lat + alea()
 writeFileSync(
   new URL("route-a-b-immobile-11min.gpx", ICI),
   gpx(
-    "la ville de départ → Toulouse, garé 11 min (dérivé)",
+    "Albi → Toulouse, garé 11 min (dérivé)",
     `  Dérivé de route-a-b.gpx par tests/fixtures/gpx/derive-gpx.mjs : ${avant.length} premiers points (${(cumul / 1000).toFixed(2)} km, ${Math.round((ici.t - pts[0].t) / 1000)} s),\n  puis 660 points (11 min, 1 par seconde) sur place à ±2 m. Début de l'immobilité attendu : ${iso(ici.t)} (point ${k}).`,
     [...avant, ...immobiles],
   ),
@@ -69,7 +69,7 @@ const tunnel = [...pts.slice(a - 120, a + 1), ...pts.slice(b, b + 61).map((p) =>
 writeFileSync(
   new URL("route-a-b-tunnel-90s.gpx", ICI),
   gpx(
-    "la ville de départ → Toulouse, tunnel de 90 s (dérivé)",
+    "Albi → Toulouse, tunnel de 90 s (dérivé)",
     `  Dérivé de route-a-b.gpx par tests/fixtures/gpx/derive-gpx.mjs : points ${a - 120} à ${b + 60}, les ${b - a - 1} points ${a + 1} à ${b - 1} retirés\n  (aucune position pendant 90 s : de ${iso(pts[a].t)} à ${iso(pts[b].t - avance)}) ; points d'après avancés de ${avance / 1000} s (le tracé d'origine\n  met ${(pts[b].t - pts[a].t) / 1000} s pour ces 3 km ; ici le passage se fait à ${((chemin / 90) * 3.6).toFixed(0)} km/h de moyenne).\n  Chemin réel du passage : ${chemin.toFixed(1)} m ; ligne droite entre ses deux bouts : ${corde.toFixed(1)} m (${((corde / chemin) * 100).toFixed(2)} %).\n  CHEMIN_PASSAGE_M=${chemin.toFixed(1)} CORDE_M=${corde.toFixed(1)}`,
     tunnel,
   ),
